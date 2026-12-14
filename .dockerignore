@@ -1,0 +1,4 @@
+*
+!finanzas/
+!requirements.lock.txt
+**/__pycache__

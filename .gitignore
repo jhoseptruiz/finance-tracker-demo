@@ -1,0 +1,35 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+secrets/
+*.key
+*.pem
+
+# Datos reales: NUNCA al repo (solo fixtures anonimizados en tests/fixtures/)
+datos/
+datos_reales/
+*.sqlite
+*.sqlite3
+*.db
+respaldos/
+cuarentena/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Node / PWA
+node_modules/
+app/dist/
+
+# Sistema
+.DS_Store
+Thumbs.db

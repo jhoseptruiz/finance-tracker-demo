@@ -1,0 +1,634 @@
+[
+ {
+  "id": "debito1",
+  "remitente": "enviodigital@bancoedwards.cl",
+  "asunto": "Cargo en Cuenta",
+  "cuerpo": " Banco de Chile\n\n| |\n| |\n| Olga Marta Inés Núñez Jara: |\n| Te informamos que se ha realizado una compra por $8.691 con cargo a Cuenta ****7531 en J671 JUMBO TREBOL el 29/10/2026 15:12. Revisa Saldos y Movimientos en App Mi Banco o Banco en Línea. Más información 600 231 9999. |\n\n| |\n| Sigue estos consejos para evitar fraudes |\n| | Nunca te llamaremos solicitando tus claves o información personal. |\n",
+  "esperado": {
+   "tipo": "compra",
+   "monto": 8691.0,
+   "moneda": "CLP",
+   "fecha": "29/10/2026 15:12",
+   "contraparte": "J671 JUMBO TREBOL"
+  },
+  "ia": {
+   "contraparte": "J671 JUMBO TREBOL",
+   "cuenta_destino": "",
+   "cuenta_origen": "",
+   "fecha_hora": "29/10/2026 15:12",
+   "id_transaccion": "",
+   "monto": "$8.691",
+   "tipo": "compra"
+  },
+  "ia_segundos": 114.2,
+  "recibido": "2026-10-29T18:12:42+00:00"
+ },
+ {
+  "id": "debito2",
+  "remitente": "enviodigital@bancoedwards.cl",
+  "asunto": "Cargo en Cuenta",
+  "cuerpo": " Banco de Chile\n\n| |\n| |\n| Olga Marta Inés Núñez Jara: |\n| Te informamos que se ha realizado una compra por $2.815 con cargo a Cuenta ****7531 en J671 JUMBO TREBOL el 28/10/2026 18:06. Revisa Saldos y Movimientos en App Mi Banco o Banco en Línea. Más información 600 231 9999. |\n\n| |\n| Sigue estos consejos para evitar fraudes |\n| | Nunca te llamaremos solicitando tus claves o información personal. |\n",
+  "esperado": {
+   "tipo": "compra",
+   "monto": 2815.0,
+   "moneda": "CLP",
+   "fecha": "28/10/2026 18:06",
+   "contraparte": "J671 JUMBO TREBOL"
+  },
+  "ia": {
+   "contraparte": "J671 JUMBO TREBOL",
+   "cuenta_destino": "",
+   "cuenta_origen": "",
+   "fecha_hora": "28/10/2026 18:06",
+   "id_transaccion": "",
+   "monto": "$2.815",
+   "tipo": "compra"
+  },
+  "ia_segundos": 20.8
+ },
+ {
+  "id": "debito3",
+  "remitente": "enviodigital@bancoedwards.cl",
+  "asunto": "Cargo en Cuenta",
+  "cuerpo": " Banco de Chile\n\n| |\n| |\n| Olga Marta Inés Núñez Jara: |\n| Te informamos que se ha realizado una compra por $14.294 con cargo a Cuenta ****7531 en CASA IDEAS MALL P el 02/11/2026 18:59. Revisa Saldos y Movimientos en App Mi Banco o Banco en Línea. Más información 600 231 9999. |\n\n| |\n| Sigue estos consejos para evitar fraudes |\n| | Nunca te llamaremos solicitando tus claves o información personal. |\n",
+  "esperado": {
+   "tipo": "compra",
+   "monto": 14294.0,
+   "moneda": "CLP",
+   "fecha": "02/11/2026 18:59",
+   "contraparte": "CASA IDEAS MALL P"
+  },
+  "ia": {
+   "contraparte": "CASA IDEAS MALL P",
+   "cuenta_destino": "",
+   "cuenta_origen": "",
+   "fecha_hora": "02/11/2026 18:59",
+   "id_transaccion": "",
+   "monto": "$14.294",
+   "tipo": "compra"
+  },
+  "ia_segundos": 21.9
+ },
+ {
+  "id": "debito4",
+  "remitente": "enviodigital@bancoedwards.cl",
+  "asunto": "Cargo en Cuenta",
+  "cuerpo": " Banco de Chile\n\n| |\n| |\n| Olga Marta Inés Núñez Jara: |\n| Te informamos que se ha realizado una compra por $6.237 con cargo a Cuenta ****7531 en J671 JUMBO TREBOL el 02/11/2026 19:28. Revisa Saldos y Movimientos en App Mi Banco o Banco en Línea. Más información 600 231 9999. |\n\n| |\n| Sigue estos consejos para evitar fraudes |\n| | Nunca te llamaremos solicitando tus claves o información personal. |\n",
+  "esperado": {
+   "tipo": "compra",
+   "monto": 6237.0,
+   "moneda": "CLP",
+   "fecha": "02/11/2026 19:28",
+   "contraparte": "J671 JUMBO TREBOL"
+  },
+  "ia": {
+   "contraparte": "J671 JUMBO TREBOL",
+   "cuenta_destino": "",
+   "cuenta_origen": "",
+   "fecha_hora": "02/11/2026 19:28",
+   "id_transaccion": "",
+   "monto": "$6.237",
+   "tipo": "compra"
+  },
+  "ia_segundos": 21.9
+ },
+ {
+  "id": "debito5",
+  "remitente": "enviodigital@bancoedwards.cl",
+  "asunto": "Cargo en Cuenta",
+  "cuerpo": " Banco de Chile\n\n| |\n| |\n| Olga Marta Inés Núñez Jara: |\n| Te informamos que se ha realizado una compra por $36.394 con cargo a Cuenta ****7531 en TELEFONICA DEL SU el 02/11/2026 22:38. Revisa Saldos y Movimientos en App Mi Banco o Banco en Línea. Más información 600 231 9999. |\n\n| |\n| Sigue estos consejos para evitar fraudes |\n| | Nunca te llamaremos solicitando tus claves o información personal. |\n",
+  "esperado": {
+   "tipo": "compra",
+   "monto": 36394.0,
+   "moneda": "CLP",
+   "fecha": "02/11/2026 22:38",
+   "contraparte": "TELEFONICA DEL SU"
+  },
+  "ia": {
+   "contraparte": "TELEFONICA DEL SU",
+   "cuenta_destino": "",
+   "cuenta_origen": "",
+   "fecha_hora": "02/11/2026 22:38",
+   "id_transaccion": "",
+   "monto": "$36.394",
+   "tipo": "compra"
+  },
+  "ia_segundos": 21.1,
+  "recibido": "2026-11-03T01:38:35+00:00"
+ },
+ {
+  "id": "debito6",
+  "remitente": "enviodigital@bancoedwards.cl",
+  "asunto": "Cargo en Cuenta",
+  "cuerpo": " Banco de Chile\n\n| |\n| |\n| Olga Marta Inés Núñez Jara: |\n| Te informamos que se ha realizado una compra por $2.971 con cargo a Cuenta ****7531 en ESTACION CONCEPCI el 23/10/2026 12:01. Revisa Saldos y Movimientos en App Mi Banco o Banco en Línea. Más información 600 231 9999. |\n\n| |\n| Sigue estos consejos para evitar fraudes |\n| | Nunca te llamaremos solicitando tus claves o información personal. |\n",
+  "esperado": {
+   "tipo": "compra",
+   "monto": 2971.0,
+   "moneda": "CLP",
+   "fecha": "23/10/2026 12:01",
+   "contraparte": "ESTACION CONCEPCI"
+  },
+  "ia": {
+   "contraparte": "ESTACION CONCEPCI",
+   "cuenta_destino": "",
+   "cuenta_origen": "",
+   "fecha_hora": "23/10/2026 12:01",
+   "id_transaccion": "",
+   "monto": "$2.971",
+   "tipo": "compra"
+  },
+  "ia_segundos": 20.0
+ },
+ {
+  "id": "debito7",
+  "remitente": "enviodigital@bancoedwards.cl",
+  "asunto": "Cargo en Cuenta",
+  "cuerpo": " Banco de Chile\n\n| |\n| |\n| Olga Marta Inés Núñez Jara: |\n| Te informamos que se ha realizado una compra por $4.297 con cargo a Cuenta ****7531 en MERPAGO*ELPUNTOAN el 20/10/2026 17:19. Revisa Saldos y Movimientos en App Mi Banco o Banco en Línea. Más información 600 231 9999. |\n\n| |\n| Sigue estos consejos para evitar fraudes |\n| | Nunca te llamaremos solicitando tus claves o información personal. |\n",
+  "esperado": {
+   "tipo": "compra",
+   "monto": 4297.0,
+   "moneda": "CLP",
+   "fecha": "20/10/2026 17:19",
+   "contraparte": "MERPAGO*ELPUNTOAN"
+  },
+  "ia": {
+   "contraparte": "MERPAGO*ELPUNTOAN",
+   "cuenta_destino": "",
+   "cuenta_origen": "",
+   "fecha_hora": "20/10/2026 17:19",
+   "id_transaccion": "",
+   "monto": "$4.297",
+   "tipo": "compra"
+  },
+  "ia_segundos": 20.7
+ },
+ {
+  "id": "giro1",
+  "remitente": "enviodigital@bancoedwards.cl",
+  "asunto": "Giro con Tarjeta de Débito",
+  "cuerpo": " Banco de Chile\n\n| |\n| |\n| Olga Marta Inés Núñez Jara: |\n| Te informamos que se ha realizado un giro en Cajero por $13.007 con cargo a Cuenta ****7531 el 23/10/2026 12:03. Revisa Saldos y Movimientos en App Mi Banco o Banco en Línea. Más información 600 231 9999. |\n\n| |\n| Sigue estos consejos para evitar fraudes |\n| | Nunca te llamaremos solicitando tus claves o información personal. |\n",
+  "esperado": {
+   "tipo": "giro",
+   "monto": 13007.0,
+   "moneda": "CLP",
+   "fecha": "23/10/2026 12:03",
+   "contraparte": null
+  },
+  "ia": {
+   "contraparte": "Cajero",
+   "cuenta_destino": "",
+   "cuenta_origen": "",
+   "fecha_hora": "23/10/2026 12:03",
+   "id_transaccion": "",
+   "monto": "$13.007",
+   "tipo": "giro"
+  },
+  "ia_segundos": 19.9
+ },
+ {
+  "id": "tc_clp",
+  "remitente": "enviodigital@bancoedwards.cl",
+  "asunto": "Compra con Tarjeta de Crédito",
+  "cuerpo": " Banco de Chile\n\n| |\n| |\n| Olga Marta Inés Núñez Jara: |\n| Te informamos que se ha realizado una compra por $14.294 con Tarjeta de Crédito ****2646 en APPLE.COM/BILL el 26/10/2026 17:46. Revisa Saldos y Movimientos en App Mi Banco o Banco en Línea. Más información 600 231 9999. |\n\n| |\n| Sigue estos consejos para evitar fraudes |\n| | Nunca te llamaremos solicitando tus claves o información personal. |\n",
+  "esperado": {
+   "tipo": "compra",
+   "monto": 14294.0,
+   "moneda": "CLP",
+   "fecha": "26/10/2026 17:46",
+   "contraparte": "APPLE.COM/BILL"
+  },
+  "ia": {
+   "contraparte": "APPLE.COM/BILL",
+   "cuenta_destino": "",
+   "cuenta_origen": "",
+   "fecha_hora": "26/10/2026 17:46",
+   "id_transaccion": "",
+   "monto": "$14.294",
+   "tipo": "pago_tarjeta"
+  },
+  "ia_segundos": 20.7
+ },
+ {
+  "id": "tc_usd",
+  "remitente": "enviodigital@bancoedwards.cl",
+  "asunto": "Compra con Tarjeta de Crédito",
+  "cuerpo": " Banco de Chile\n\n| |\n| |\n| Olga Marta Inés Núñez Jara: |\n| Te informamos que se ha realizado una compra por US$1,30 con Tarjeta de Crédito ****2646 en TWITCH el 18/10/2026 03:03. Revisa Saldos y Movimientos en App Mi Banco o Banco en Línea. Más información 600 231 9999. |\n\n| |\n| Sigue estos consejos para evitar fraudes |\n| | Nunca te llamaremos solicitando tus claves o información personal. |\n",
+  "esperado": {
+   "tipo": "compra",
+   "monto": 1.3,
+   "moneda": "USD",
+   "fecha": "18/10/2026 03:03",
+   "contraparte": "TWITCH"
+  },
+  "ia": {
+   "contraparte": "TWITCH",
+   "cuenta_destino": "",
+   "cuenta_origen": "",
+   "fecha_hora": "18/10/2026 03:03",
+   "id_transaccion": "",
+   "monto": "US$1,30",
+   "tipo": "pago_tarjeta"
+  },
+  "ia_segundos": 19.9
+ },
+ {
+  "id": "terceros1",
+  "remitente": "serviciodetransferencias@bancochile.cl",
+  "asunto": "Transferencia a Terceros",
+  "cuerpo": " Banco de Chile | Mi Banco Edwards\n\n| |\n\n| |\n| | |\n\n| |\n| Comprobante de Transferencia a terceros |\n| Estimado(a): Olga Marta Núñez Núñez |\n| Te informamos que has realizado una Transferencia a terceros en forma exitosa con el siguiente detalle: |\n\n| |\n\n| |\n| Origen |\n| Tipo de Cuenta | Cuenta Corriente |\n| Nº de Cuenta | 00-000-00002-02 |\n\n| |\n\n| |\n| Destino |\n| Nombre y Apellido | Víctor Ibáñez |\n| Rut | 44444444-4 |\n| Tipo de Cuenta | Cuenta Corriente |\n| Nº de Cuenta | 00-000-00004-04 |\n| Banco | Banco BCI/MACHBANK |\n| Email | |\n\n| |\n\n| |\n| Monto | $3.907 |\n\n| |\n\n| |\n| Mensaje | |\n\n| Fecha y Hora: viernes 23 de octubre de 2026 11:38 Transacción TEFMBCO2253168183258212535122 | |\n\n| |\n| Si tienes dudas o consultas, puedes llamar a nuestra Banca Telefónica o también, dirigirte a cualquiera de nuestras sucursales. |\n\n| |\n| | ES CLAVE NO DAR TUS CLAVES |\n",
+  "esperado": {
+   "tipo": "transferencia_enviada",
+   "monto": 3907.0,
+   "moneda": "CLP",
+   "fecha": "viernes 23 de octubre de 2026 11:38",
+   "contraparte": "Víctor Ibáñez"
+  },
+  "ia": {
+   "contraparte": "Víctor Ibáñez",
+   "cuenta_destino": "00-000-00004-04",
+   "cuenta_origen": "00-000-00002-02",
+   "fecha_hora": "viernes 23 de octubre de 2026 11:38",
+   "id_transaccion": "TEFMBCO2253168183258212535122",
+   "monto": "$3.907",
+   "tipo": "transferencia_enviada"
+  },
+  "ia_segundos": 40.4
+ },
+ {
+  "id": "terceros2",
+  "remitente": "serviciodetransferencias@bancochile.cl",
+  "asunto": "Transferencia a Terceros",
+  "cuerpo": " Banco de Chile | Mi Banco Edwards\n\n| |\n\n| |\n| | |\n\n| |\n| Comprobante de Transferencia a terceros |\n| Estimado(a): Olga Marta Núñez Núñez |\n| Te informamos que has realizado una Transferencia a terceros en forma exitosa con el siguiente detalle: |\n\n| |\n\n| |\n| Origen |\n| Tipo de Cuenta | Cuenta Corriente |\n| Nº de Cuenta | 00-000-00002-02 |\n\n| |\n\n| |\n| Destino |\n| Nombre y Apellido | Lucas Núñez |\n| Rut | 11111111-1 |\n| Tipo de Cuenta | Cuenta Vista |\n| Nº de Cuenta | 00-000-00005-05 |\n| Banco | Banco Estado |\n| Email | |\n\n| |\n\n| |\n| Monto | $4.557 |\n\n| |\n\n| |\n| Mensaje | |\n\n| Fecha y Hora: martes 27 de octubre de 2026 15:28 Transacción TEFMBCO9640831170811689868296 | |\n\n| |\n| Si tienes dudas o consultas, puedes llamar a nuestra Banca Telefónica o también, dirigirte a cualquiera de nuestras sucursales. |\n\n| |\n| | ES CLAVE NO DAR TUS CLAVES |\n",
+  "esperado": {
+   "tipo": "transferencia_enviada",
+   "monto": 4557.0,
+   "moneda": "CLP",
+   "fecha": "martes 27 de octubre de 2026 15:28",
+   "contraparte": "Lucas Núñez"
+  },
+  "ia": {
+   "contraparte": "Lucas Núñez",
+   "cuenta_destino": "00-000-00005-05",
+   "cuenta_origen": "00-000-00002-02",
+   "fecha_hora": "martes 27 de octubre de 2026 15:28",
+   "id_transaccion": "TEFMBCO9640831170811689868296",
+   "monto": "$4.557",
+   "tipo": "transferencia_enviada"
+  },
+  "ia_segundos": 36.8,
+  "recibido": "2026-10-27T18:28:30+00:00"
+ },
+ {
+  "id": "terceros3",
+  "remitente": "serviciodetransferencias@bancochile.cl",
+  "asunto": "Transferencia a Terceros",
+  "cuerpo": " Banco de Chile | Mi Banco Edwards\n\n| |\n\n| |\n| | |\n\n| |\n| Comprobante de Transferencia a terceros |\n| Estimado(a): Olga Marta Núñez Núñez |\n| Te informamos que has realizado una Transferencia a terceros en forma exitosa con el siguiente detalle: |\n\n| |\n\n| |\n| Origen |\n| Tipo de Cuenta | Cuenta Corriente |\n| Nº de Cuenta | 00-000-00002-02 |\n\n| |\n\n| |\n| Destino |\n| Nombre y Apellido | Víctor Ibáñez |\n| Rut | 44444444-4 |\n| Tipo de Cuenta | Cuenta Corriente |\n| Nº de Cuenta | 00-000-00004-04 |\n| Banco | Banco BCI/MACHBANK |\n| Email | |\n\n| |\n\n| |\n| Monto | $3.426 |\n\n| |\n\n| |\n| Mensaje | |\n\n| Fecha y Hora: martes 20 de octubre de 2026 18:57 Transacción TEFMBCO1016887727962640329410 | |\n\n| |\n| Si tienes dudas o consultas, puedes llamar a nuestra Banca Telefónica o también, dirigirte a cualquiera de nuestras sucursales. |\n\n| |\n| | ES CLAVE NO DAR TUS CLAVES |\n",
+  "esperado": {
+   "tipo": "transferencia_enviada",
+   "monto": 3426.0,
+   "moneda": "CLP",
+   "fecha": "martes 20 de octubre de 2026 18:57",
+   "contraparte": "Víctor Ibáñez"
+  },
+  "ia": {
+   "contraparte": "Víctor Ibáñez",
+   "cuenta_destino": "00-000-00004-04",
+   "cuenta_origen": "00-000-00002-02",
+   "fecha_hora": "martes 20 de octubre de 2026 18:57",
+   "id_transaccion": "TEFMBCO1016887727962640329410",
+   "monto": "$3.426",
+   "tipo": "transferencia_enviada"
+  },
+  "ia_segundos": 37.9
+ },
+ {
+  "id": "terceros4",
+  "remitente": "serviciodetransferencias@bancochile.cl",
+  "asunto": "Transferencia a Terceros",
+  "cuerpo": " Banco de Chile | Mi Banco Edwards\n\n| |\n\n| |\n| | |\n\n| |\n| Comprobante de Transferencia a terceros |\n| Estimado(a): Olga Marta Núñez Núñez |\n| Te informamos que has realizado una Transferencia a terceros en forma exitosa con el siguiente detalle: |\n\n| |\n\n| |\n| Origen |\n| Tipo de Cuenta | Cuenta Corriente |\n| Nº de Cuenta | 00-000-00002-02 |\n\n| |\n\n| |\n| Destino |\n| Nombre y Apellido | Sergio Jara |\n| Rut | 33333333-3 |\n| Tipo de Cuenta | Cuenta Vista |\n| Nº de Cuenta | 00-000-00003-03 |\n| Banco | Banco Estado |\n| Email | |\n\n| |\n\n| |\n| Monto | $7.807 |\n\n| |\n\n| |\n| Mensaje | |\n\n| Fecha y Hora: sábado 17 de octubre de 2026 17:06 Transacción TEFMBCO1356779725824559492513 | |\n\n| |\n| Si tienes dudas o consultas, puedes llamar a nuestra Banca Telefónica o también, dirigirte a cualquiera de nuestras sucursales. |\n\n| |\n| | ES CLAVE NO DAR TUS CLAVES |\n",
+  "esperado": {
+   "tipo": "transferencia_enviada",
+   "monto": 7807.0,
+   "moneda": "CLP",
+   "fecha": "sábado 17 de octubre de 2026 17:06",
+   "contraparte": "Sergio Jara"
+  },
+  "ia": {
+   "contraparte": "Sergio Jara",
+   "cuenta_destino": "00-000-00003-03",
+   "cuenta_origen": "00-000-00002-02",
+   "fecha_hora": "sábado 17 de octubre de 2026 17:06",
+   "id_transaccion": "TEFMBCO1356779725824559492513",
+   "monto": "$7.807",
+   "tipo": "transferencia_enviada"
+  },
+  "ia_segundos": 38.1
+ },
+ {
+  "id": "propia1",
+  "remitente": "serviciodetransferencias@bancochile.cl",
+  "asunto": "Transferencia entre Mis Cuentas",
+  "cuerpo": " Banco de Chile | Mi Banco Edwards\n\n| |\n\n| |\n| | |\n\n| |\n| Comprobante de Transferencia entre tus cuentas |\n| Estimado(a): Olga Marta Inés Núñez Jara |\n| Te informamos que has realizado una Transferencia entre tus cuentas en forma exitosa con el siguiente detalle: |\n\n| |\n\n| |\n| Origen |\n| Tipo de Cuenta | Cuenta Vista |\n| Nº de Cuenta | 00-000-00001-01 |\n\n| |\n\n| |\n| Destino |\n| Tipo de Cuenta | Cuenta Corriente |\n| Nº de Cuenta | 00-000-00002-02 |\n\n| |\n\n| |\n| Monto | $39.007 |\n\n| Fecha y Hora: lunes 02 de noviembre de 2026 22:36 Transacción TEFMBCO8163759158979265488381 | |\n\n| |\n| Si tienes dudas o consultas, puedes llamar a nuestra Banca Telefónica o también, dirigirte a cualquiera de nuestras sucursales. |\n\n| |\n| | ES CLAVE NO DAR TUS CLAVES |\n",
+  "esperado": {
+   "tipo": "transferencia_propia",
+   "monto": 39007.0,
+   "moneda": "CLP",
+   "fecha": "lunes 02 de noviembre de 2026 22:36",
+   "contraparte": null
+  },
+  "ia": {
+   "contraparte": "Cuenta Corriente",
+   "cuenta_destino": "00-000-00002-02",
+   "cuenta_origen": "00-000-00001-01",
+   "fecha_hora": "lunes 02 de noviembre de 2026 22:36",
+   "id_transaccion": "TEFMBCO8163759158979265488381",
+   "monto": "$39.007",
+   "tipo": "transferencia_propia"
+  },
+  "ia_segundos": 38.6,
+  "recibido": "2026-11-03T01:36:37+00:00"
+ },
+ {
+  "id": "propia2",
+  "remitente": "serviciodetransferencias@bancochile.cl",
+  "asunto": "Transferencia entre Mis Cuentas",
+  "cuerpo": " Banco de Chile | Mi Banco Edwards\n\n| |\n\n| |\n| | |\n\n| |\n| Comprobante de Transferencia entre tus cuentas |\n| Estimado(a): Olga Marta Inés Núñez Jara |\n| Te informamos que has realizado una Transferencia entre tus cuentas en forma exitosa con el siguiente detalle: |\n\n| |\n\n| |\n| Origen |\n| Tipo de Cuenta | Cuenta Vista |\n| Nº de Cuenta | 00-000-00001-01 |\n\n| |\n\n| |\n| Destino |\n| Tipo de Cuenta | Cuenta Corriente |\n| Nº de Cuenta | 00-000-00002-02 |\n\n| |\n\n| |\n| Monto | $39.007 |\n\n| Fecha y Hora: martes 27 de octubre de 2026 19:53 Transacción TEFMBCO9298165994607864437292 | |\n\n| |\n| Si tienes dudas o consultas, puedes llamar a nuestra Banca Telefónica o también, dirigirte a cualquiera de nuestras sucursales. |\n\n| |\n| | ES CLAVE NO DAR TUS CLAVES |\n",
+  "esperado": {
+   "tipo": "transferencia_propia",
+   "monto": 39007.0,
+   "moneda": "CLP",
+   "fecha": "martes 27 de octubre de 2026 19:53",
+   "contraparte": null
+  },
+  "ia": {
+   "contraparte": "Cuenta Corriente",
+   "cuenta_destino": "00-000-00002-02",
+   "cuenta_origen": "00-000-00001-01",
+   "fecha_hora": "martes 27 de octubre de 2026 19:53",
+   "id_transaccion": "TEFMBCO9298165994607864437292",
+   "monto": "$39.007",
+   "tipo": "transferencia_propia"
+  },
+  "ia_segundos": 36.1
+ },
+ {
+  "id": "propia3",
+  "remitente": "serviciodetransferencias@bancochile.cl",
+  "asunto": "Transferencia entre Mis Cuentas",
+  "cuerpo": " Banco de Chile | Mi Banco Edwards\n\n| |\n\n| |\n| | |\n\n| |\n| Comprobante de Transferencia entre tus cuentas |\n| Estimado(a): Olga Marta Inés Núñez Jara |\n| Te informamos que has realizado una Transferencia entre tus cuentas en forma exitosa con el siguiente detalle: |\n\n| |\n\n| |\n| Origen |\n| Tipo de Cuenta | Cuenta Vista |\n| Nº de Cuenta | 00-000-00001-01 |\n\n| |\n\n| |\n| Destino |\n| Tipo de Cuenta | Cuenta Corriente |\n| Nº de Cuenta | 00-000-00002-02 |\n\n| |\n\n| |\n| Monto | $39.007 |\n\n| Fecha y Hora: martes 13 de octubre de 2026 20:25 Transacción TEFMBCO0600656734937962269706 | |\n\n| |\n| Si tienes dudas o consultas, puedes llamar a nuestra Banca Telefónica o también, dirigirte a cualquiera de nuestras sucursales. |\n\n| |\n| | ES CLAVE NO DAR TUS CLAVES |\n",
+  "esperado": {
+   "tipo": "transferencia_propia",
+   "monto": 39007.0,
+   "moneda": "CLP",
+   "fecha": "martes 13 de octubre de 2026 20:25",
+   "contraparte": null
+  },
+  "ia": {
+   "contraparte": "Cuenta Corriente",
+   "cuenta_destino": "00-000-00002-02",
+   "cuenta_origen": "00-000-00001-01",
+   "fecha_hora": "martes 13 de octubre de 2026 20:25",
+   "id_transaccion": "TEFMBCO0600656734937962269706",
+   "monto": "$39.007",
+   "tipo": "transferencia_propia"
+  },
+  "ia_segundos": 36.4
+ },
+ {
+  "id": "recibida1",
+  "remitente": "avisos.info@scotiabank.cl",
+  "asunto": "Aviso de Transferencia",
+  "cuerpo": " Scotiabank - Banca Persona\n\n| |\n| Aviso importante |\n| |\n| Transferencia de fondos recibida |\n| |\n\n| |\n| ¡Hola Olga Núñez! |\n\n| |\n| Con fecha de hoy 02/11/2026, nuestro cliente el Sr(a) TAMARA ANA MORALES FUENTES ha instruido transferencia de fondos a tu cuenta N° 000012345. |\n| |\n\n| |\n| Nombre Destinatario | : | Olga Núñez |\n| Número de Cuenta | : | 000012345 |\n| Banco | : | BANCO DE CHILE |\n| Monto | : | $39.007 |\n| Mensaje | : | |\n| |\n\n| |\n| Cordialmente. Scotiabank Chile | |\n\n| |\n| Yo no caigo en fraudes |\n",
+  "esperado": {
+   "tipo": "transferencia_recibida",
+   "monto": 39007.0,
+   "moneda": "CLP",
+   "fecha": "02/11/2026",
+   "contraparte": "TAMARA ANA MORALES FUENTES"
+  },
+  "ia": {
+   "contraparte": "TAMARA ANA MORALES FUENTES",
+   "cuenta_destino": "000012345",
+   "cuenta_origen": "",
+   "fecha_hora": "",
+   "id_transaccion": "",
+   "monto": "$39.007",
+   "tipo": "transferencia_recibida"
+  },
+  "ia_segundos": 23.6,
+  "recibido": "2026-11-03T01:34:06+00:00"
+ },
+ {
+  "id": "recibida2",
+  "remitente": "avisos.info@scotiabank.cl",
+  "asunto": "Aviso de Transferencia",
+  "cuerpo": " Scotiabank - Banca Persona\n\n| |\n| Aviso importante |\n| |\n| Transferencia de fondos recibida |\n| |\n\n| |\n| ¡Hola Olga Núñez! |\n\n| |\n| Con fecha de hoy 27/10/2026, nuestro cliente el Sr(a) TAMARA ANA MORALES FUENTES ha instruido transferencia de fondos a tu cuenta N° 000012345. |\n| |\n\n| |\n| Nombre Destinatario | : | Olga Núñez |\n| Número de Cuenta | : | 000012345 |\n| Banco | : | BANCO DE CHILE |\n| Monto | : | $39.007 |\n| Mensaje | : | |\n| |\n\n| |\n| Cordialmente. Scotiabank Chile | |\n\n| |\n| Yo no caigo en fraudes |\n",
+  "esperado": {
+   "tipo": "transferencia_recibida",
+   "monto": 39007.0,
+   "moneda": "CLP",
+   "fecha": "27/10/2026",
+   "contraparte": "TAMARA ANA MORALES FUENTES"
+  },
+  "ia": {
+   "contraparte": "TAMARA ANA MORALES FUENTES",
+   "cuenta_destino": "000012345",
+   "cuenta_origen": "",
+   "fecha_hora": "",
+   "id_transaccion": "",
+   "monto": "$39.007",
+   "tipo": "transferencia_recibida"
+  },
+  "ia_segundos": 22.6,
+  "recibido": "2026-10-27T22:38:22+00:00"
+ },
+ {
+  "id": "bancoestado1",
+  "remitente": "noreply@correo.bancoestado.cl",
+  "asunto": "Aviso de envío o recepción de dinero",
+  "cuerpo": " 20/10/2026\n Comprobante de Transferencia Electronica de Fondos (TEF)\n\nEstimado(a) OLGA MARTA INÉS NÚÑEZ JARA\n\nAcabas de realizar una Transferencia Electronica, con los siguientes datos:\nMonto transferido:\n $26.007\n\nDesde:\nProducto:CuentaRUT\nN de cuenta:00000123456\nN de TEF:0302934\nFecha y Hora de TEF:20/10/2026 11:43:28\n\nHacia:\nNombre:Hugo Pizarro\nRUT:22.222.222-2\nBanco:Banco De Chile\nN de cuenta:000012345\nProducto:Cuenta Vista\nE-mail :\nComentario:\n\nInfórmese sobre la garantía legal de los depósitos en su banco o en\n",
+  "esperado": {
+   "tipo": "transferencia_propia",
+   "monto": 26007.0,
+   "moneda": "CLP",
+   "fecha": "20/10/2026 11:43",
+   "contraparte": null
+  },
+  "ia": {
+   "contraparte": "Hugo Pizarro",
+   "cuenta_destino": "000012345",
+   "cuenta_origen": "00000123456",
+   "fecha_hora": "20/10/2026 11:43:28",
+   "id_transaccion": "0302934",
+   "monto": "$26.007",
+   "tipo": "transferencia_enviada"
+  },
+  "ia_segundos": 32.0,
+  "recibido": "2026-10-20T14:43:29+00:00"
+ },
+ {
+  "id": "pago_tc_nac",
+  "remitente": "serviciodetransferencias@bancochile.cl",
+  "asunto": "Pago de Tarjeta de Crédito Nacional",
+  "cuerpo": " Banco de Chile | Mi Banco Edwards\n\n| |\n\n| |\n| | |\n\n| |\n| Comprobante pago Tarjeta de Crédito Nacional |\n| Estimado(a): Olga Marta Inés Núñez Jara |\n| Te informamos que se ha efectuado el pago de la tarjeta de crédito nacional en forma exitosa con el siguiente detalle: |\n| |\n\nOrigen\n| Tipo de cuenta | Cuenta Corriente |\n| N° de cuenta | 00-000-00002-02 |\n\nDestino\n| Tipo de tarjeta | Tarjeta de Crédito |\n| N° de tarjeta | ************2646 |\n| Utilizado | $628.735 |\n\n| |\n| Monto | $28.971 |\n\n| Fecha y Hora: sábado 31 de octubre de 2026 02:22 | |\n| Transacción: BCAMOVIL326893184451203467213 |\n\n| |\n| Si tienes dudas o consultas, puedes llamar a nuestra Banca Telefónica o también, dirigirte a cualquiera de nuestras sucursales. |\n\n| |\n| | ES CLAVE NO DAR TUS CLAVES |\n",
+  "esperado": {
+   "tipo": "pago_tarjeta",
+   "monto": 28971.0,
+   "moneda": "CLP",
+   "fecha": "sábado 31 de octubre de 2026 02:22",
+   "contraparte": null
+  },
+  "ia": {
+   "contraparte": "Tarjeta de Crédito",
+   "cuenta_destino": "Cuenta Corriente",
+   "cuenta_origen": "Cuenta Corriente",
+   "fecha_hora": "sábado 31 de octubre de 2026 02:22",
+   "id_transaccion": "BCAMOVIL326893184451203467213",
+   "monto": "$28.971",
+   "tipo": "pago_tarjeta"
+  },
+  "ia_segundos": 35.1
+ },
+ {
+  "id": "pago_tc_int",
+  "remitente": "serviciodetransferencias@bancochile.cl",
+  "asunto": "Pago de Tarjeta de Crédito Internacional",
+  "cuerpo": " Banco de Chile | Mi Banco Edwards\n\n| |\n\n| |\n| | |\n\n| |\n| Comprobante pago Tarjeta de Crédito Internacional |\n| Estimado(a): Olga Marta Inés Núñez Jara |\n| Te informamos que se ha efectuado el pago de la tarjeta de crédito internacional en forma exitosa con el siguiente detalle: |\n| |\n\nOrigen\n| Tipo de cuenta | Cuenta Corriente |\n| Nº de cuenta | 00-000-00002-02 |\n\nDestino\n| Tipo de tarjeta | Tarjeta de Crédito |\n| Nº de tarjeta | ************2646 |\n| Utilizado | USD$0,00 |\n\nDetalle\n| Monto pagado | USD$85,05 |\n| Tipo de cambio | $1.321 |\n| Monto | $86.019 |\n\n| Fecha y Hora: sábado 31 de octubre de 2026 02:21 | |\n| Transacción: INTERNET_P8356730512726069797 |\n\n| |\n| Si tienes dudas o consultas, puedes llamar a nuestra Banca Telefónica o también, dirigirte a cualquiera de nuestras sucursales. |\n\n| |\n| | ES CLAVE NO DAR TUS CLAVES |\n",
+  "esperado": {
+   "tipo": "pago_tarjeta",
+   "monto": 86019.0,
+   "moneda": "CLP",
+   "fecha": "sábado 31 de octubre de 2026 02:21",
+   "contraparte": null
+  },
+  "ia": {
+   "contraparte": "Tarjeta de Crédito",
+   "cuenta_destino": "00-000-00002-02",
+   "cuenta_origen": "Cuenta Corriente",
+   "fecha_hora": "sábado 31 de octubre de 2026 02:21",
+   "id_transaccion": "INTERNET_P8356730512726069797",
+   "monto": "US$85,05",
+   "tipo": "pago_tarjeta"
+  },
+  "ia_segundos": 37.1,
+  "recibido": "2026-10-31T05:21:56+00:00"
+ },
+ {
+  "id": "pago_linea1",
+  "remitente": "serviciodetransferencias@bancochile.cl",
+  "asunto": "Comprobante de pago Línea de Crédito",
+  "cuerpo": " Banco de Chile | Mi Banco Edwards\n\n| |\n\n| |\n| | |\n\n| |\n| Comprobante de pago Línea de Crédito |\n| Estimado(a): Olga Marta Inés Núñez Jara |\n| Te informamos que se ha efectuado un pago de línea de crédito en forma exitosa con siguiente detalle: |\n| |\n\n| |\n\n| |\n| Origen |\n| Tipo de Cuenta | Cuenta Corriente |\n| Nº de Cuenta | 00-000-00002-02 |\n\n| |\n\n| |\n| Destino |\n| Tipo de Tarjeta | Línea de Crédito |\n| Nº de Tarjeta | 00-000-00006-06 |\n| Utilizado | $7 |\n\n| |\n\n| |\n| Monto | $25.717 |\n\n| Fecha y Hora sábado 31 de octubre de 2026 12:06 Transacción TEFMBCO1108115183121606272711 | |\n\n| |\n| Si tienes dudas o consultas, puedes llamar a nuestra Banca Telefónica o también, dirigirte a cualquiera de nuestras sucursales. |\n\n| |\n| | ES CLAVE NO DAR TUS CLAVES |\n",
+  "esperado": {
+   "tipo": "pago_linea_credito",
+   "monto": 25717.0,
+   "moneda": "CLP",
+   "fecha": "sábado 31 de octubre de 2026 12:06",
+   "contraparte": null
+  },
+  "ia": {
+   "contraparte": "Línea de Crédito",
+   "cuenta_destino": "00-000-00006-06",
+   "cuenta_origen": "00-000-00002-02",
+   "fecha_hora": "sábado 31 de octubre de 2026 12:06",
+   "id_transaccion": "TEFMBCO1108115183121606272711",
+   "monto": "$25.717",
+   "tipo": "pago_linea_credito"
+  },
+  "ia_segundos": 41.9,
+  "recibido": "2026-10-31T15:06:03+00:00"
+ },
+ {
+  "id": "pago_linea2",
+  "remitente": "serviciodetransferencias@bancochile.cl",
+  "asunto": "Comprobante de pago Línea de Crédito",
+  "cuerpo": " Banco de Chile | Mi Banco Edwards\n\n| |\n\n| |\n| | |\n\n| |\n| Comprobante de pago Línea de Crédito |\n| Estimado(a): Olga Marta Inés Núñez Jara |\n| Te informamos que se ha efectuado un pago de línea de crédito en forma exitosa con siguiente detalle: |\n| |\n\n| |\n\n| |\n| Origen |\n| Tipo de Cuenta | Cuenta Corriente |\n| Nº de Cuenta | 00-000-00002-02 |\n\n| |\n\n| |\n| Destino |\n| Tipo de Tarjeta | Línea de Crédito |\n| Nº de Tarjeta | 00-000-00006-06 |\n| Utilizado | $7 |\n\n| |\n\n| |\n| Monto | $10.126 |\n\n| Fecha y Hora martes 20 de octubre de 2026 11:44 Transacción TEFMBCO0883946222483075165308 | |\n\n| |\n| Si tienes dudas o consultas, puedes llamar a nuestra Banca Telefónica o también, dirigirte a cualquiera de nuestras sucursales. |\n\n| |\n| | ES CLAVE NO DAR TUS CLAVES |\n",
+  "esperado": {
+   "tipo": "pago_linea_credito",
+   "monto": 10126.0,
+   "moneda": "CLP",
+   "fecha": "martes 20 de octubre de 2026 11:44",
+   "contraparte": null
+  },
+  "ia": {
+   "contraparte": "Línea de Crédito",
+   "cuenta_destino": "00-000-00006-06",
+   "cuenta_origen": "00-000-00002-02",
+   "fecha_hora": "martes 20 de octubre de 2026 11:44 Transacción TEFMBCO0883946222483075165308",
+   "id_transaccion": "TEFMBCO0883946222483075165308",
+   "monto": "$10.126",
+   "tipo": "pago_linea_credito"
+  },
+  "ia_segundos": 44.5
+ },
+ {
+  "id": "comprobante_pago",
+  "remitente": "serviciodetransferencias@bancochile.cl",
+  "asunto": "Comprobante de Pago",
+  "cuerpo": " Banco de Chile | Mi Banco Edwards\n\n| |\n\n| |\n| | |\n\n| |\n| Comprobante de pago exitoso |\n| Estimado(a): Olga Marta Inés Núñez Jara |\n| Adjuntamos comprobante de pago de las cuenta(s) pagada(s) a través de la App Mi Banco: |\n| |\n\n| |\n| Detalle cuenta(s) pagada(s) |\n| Comercio | TELEFONICA DEL SUR S |\n| Monto | $ 36.394 |\n| |\n\nDetalle del pago\n| Medio de pago | Tarjeta de Débito ****8121 |\n| Dirección comercio | Ecommerce |\n| Código de autorización | e666ed864bcd3df38 |\n\n| |\n| Total | $36.394 |\n\n| Fecha y Hora 02/11/2026 22:38:12 Código de autorización e666ed864bcd3df38 N° de consulta BMV251267759872748931342 | |\n\n| |\n| Si tienes dudas o consultas, puedes llamar a nuestra Banca Telefónica o también, dirigirte a cualquiera de nuestras sucursales. |\n\n| |\n| | ES CLAVE NO DAR TUS CLAVES |\n",
+  "esperado": {
+   "tipo": "compra",
+   "monto": 36394.0,
+   "moneda": "CLP",
+   "fecha": "02/11/2026 22:38",
+   "contraparte": "TELEFONICA DEL SUR S"
+  },
+  "ia": {
+   "contraparte": "TELEFONICA DEL SUR S",
+   "cuenta_destino": "",
+   "cuenta_origen": "",
+   "fecha_hora": "02/11/2026 22:38:12",
+   "id_transaccion": "e666ed864bcd3df38",
+   "monto": "$36.394",
+   "tipo": "pago_tarjeta"
+  },
+  "ia_segundos": 30.9,
+  "recibido": "2026-11-03T01:38:37+00:00"
+ },
+ {
+  "id": "rechazada",
+  "remitente": "contacto@bancochile.cl",
+  "asunto": "Protegimos tu tarjeta de una transacción inusual",
+  "cuerpo": " Transacción Rechazada\n# Protegimos tu tarjeta de una transacción inusual\n\nEstimado(a): *Olga Marta Inés Núñez Jara*\n\nDetectamos una transacción inusual realizada con tu *Tarjeta Débito terminada en 2678* y por tu seguridad, ha sido rechazada.\nPuedes revisar el detalle a continuación:\n\n| |\n| Detalle de la transacción |\n|---|\n| Comercio | DL*GOOGLE YOUTUBE |\n| Monto: | $28.217 |\n| Fecha: | 21/10/2026 |\n| Hora: | 18:45 |\n\nSi no la realizaste, te recomendamos contactarnos a Banca Telefónica o ingresar a App Mi Banco para bloquear tu tarjeta.\n",
+  "esperado": {
+   "tipo": "rechazada",
+   "monto": null,
+   "moneda": "CLP",
+   "fecha": null,
+   "contraparte": null
+  },
+  "ia": {
+   "contraparte": "DL*GOOGLE YOUTUBE",
+   "cuenta_destino": "",
+   "cuenta_origen": "",
+   "fecha_hora": "21/10/2026 18:45",
+   "id_transaccion": "",
+   "monto": "$28.217",
+   "tipo": "rechazada"
+  },
+  "ia_segundos": 23.3,
+  "recibido": "2026-10-21T21:55:08+00:00"
+ },
+ {
+  "id": "promo",
+  "remitente": "contacto@comercial.bancoedwards.cl",
+  "asunto": "Tienes 12,67 Dólares-Premio para disfrutar🎁",
+  "cuerpo": "OLGA MARTA NÚÑEZ NÚÑEZ : Hoy es un buen día para usar tus Dólares-Premio✨ Tienes disponibles al 03/11/2026 . 12,67 Dólares-Premio Cartola Dólares-Premio Dólares-Premio disponibles 12,67 Dólares-Premio\n",
+  "esperado": {
+   "tipo": "no_es_movimiento",
+   "monto": null,
+   "moneda": "CLP",
+   "fecha": null,
+   "contraparte": null
+  },
+  "ia": {
+   "contraparte": "Cartola",
+   "cuenta_destino": "",
+   "cuenta_origen": "",
+   "fecha_hora": "",
+   "id_transaccion": "",
+   "monto": "",
+   "tipo": "no_es_movimiento"
+  },
+  "ia_segundos": 15.3
+ }
+]

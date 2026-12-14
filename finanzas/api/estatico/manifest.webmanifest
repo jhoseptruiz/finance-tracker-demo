@@ -1,0 +1,3 @@
+{"name": "Finanzas", "short_name": "Finanzas", "start_url": "/#inicio", "display": "standalone",
+ "background_color": "#F3F6F5", "theme_color": "#0E6B5E",
+ "icons": [{"src": "/icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}

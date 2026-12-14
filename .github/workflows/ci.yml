@@ -1,0 +1,130 @@
+# CI DevSecOps: cada PR hacia master debe pasar todo esto.
+# Las actions van fijadas por SHA (cadena de suministro); Dependabot las actualiza.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * 1"   # lunes: re-escaneo semanal de dependencias e imágenes
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secretos:
+    name: secretos (gitleaks)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read   # gitleaks-action lista los commits del PR
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  calidad:
+    name: calidad y pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
+      - run: uv sync --frozen
+      - name: ruff
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: pruebas (sin IA)
+        run: uv run pytest -m "not ia" --cov --cov-report=term-missing
+      - name: requirements.lock.txt al día con uv.lock
+        run: uv export --frozen --no-emit-project --no-dev --format requirements-txt -o /tmp/req.txt && diff <(grep -v '^#' /tmp/req.txt) <(grep -v '^#' requirements.lock.txt)
+      - name: sin datos personales en el repo
+        run: git ls-files -z | grep -zvE '^(uv\.lock|tests/fixtures/)' | xargs -0 python3 scripts/revisar_datos_personales.py
+
+  sast:
+    name: análisis de código (Semgrep + Bandit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
+      - name: semgrep
+        run: uvx --python 3.12 --with "setuptools<81" semgrep@1.99.0 scan --config p/python --config p/security-audit --config p/secrets --error --metrics=off finanzas scripts
+      - name: bandit
+        run: uv sync --frozen && uv run bandit -c pyproject.toml -r finanzas scripts -ll
+
+  dependencias:
+    name: dependencias vulnerables (pip-audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
+      - run: uv export --frozen --no-emit-project --format requirements-txt > requisitos.txt
+      - run: uvx pip-audit@2.7.3 --strict -r requisitos.txt
+
+  contenedores:
+    name: configuración de contenedores (Trivy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: instalar Trivy (sha256 verificado)
+        run: mkdir -p "$HOME/.local/bin" && scripts/ci/instalar_trivy.sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: trivy config (compose y Dockerfiles)
+        run: trivy config --severity HIGH,CRITICAL --exit-code 1 .
+      - name: trivy fs (dependencias y secretos)
+        run: trivy fs --scanners vuln,secret --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed .
+
+  imagen:
+    name: imagen (hadolint + Trivy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: hadolint/hadolint-action@54c9adbab1582c2ef04b2016b760714a4bfde3cf # v3.1.0
+        with:
+          dockerfile: Dockerfile
+          failure-threshold: warning
+      - run: docker build -t finanzas-lector:ci .
+      - name: instalar Trivy (sha256 verificado)
+        run: mkdir -p "$HOME/.local/bin" && scripts/ci/instalar_trivy.sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: trivy image
+        run: trivy image --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed finanzas-lector:ci
+
+  dast:
+    name: ataque dinámico (OWASP ZAP baseline)
+    runs-on: ubuntu-latest
+    needs: [calidad]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
+      - name: levantar la app con datos de demostración (anonimizados)
+        run: |
+          uv sync --frozen
+          python3 -c 'import base64,os;print(base64.b64encode(os.urandom(32)).decode())' > /tmp/clave
+          uv run python -I scripts/demo.py /tmp/demo.sqlite3 > /dev/null
+          FINANZAS_DB=/tmp/demo.sqlite3 FINANZAS_ACCESS_DESACTIVADO=1 FINANZAS_URL_PUBLICA=http://localhost:8765 \
+            GOOGLE_CLIENT_ID=ci FINANZAS_CLAVE_MAESTRA_ARCHIVO=/tmp/clave \
+            nohup uv run uvicorn finanzas.api.app:principal --factory --port 8765 > /tmp/api.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:8765/salud && break; sleep 1; done
+      - uses: zaproxy/action-baseline@2b5fc7f98d837319798ab7f128ea50b7d40563b6 # v0.14.0
+        with:
+          target: http://localhost:8765
+          fail_action: true
+          allow_issue_writing: false
+          rules_file_name: .zap/reglas.tsv
+
+  sbom:
+    name: inventario (SBOM)
+    runs-on: ubuntu-latest
+    needs: [calidad]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: anchore/sbom-action@f325610c9f50a54015d37c8d16cb3b0e2c8f4de0 # v0.18.0
+        with:
+          path: .
+          format: spdx-json
+          artifact-name: sbom-finanzas.spdx.json

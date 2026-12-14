@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E6B5E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Finanzas</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icono.svg">
+<link rel="stylesheet" href="/estilo.css">
+<script src="/app.js" type="module"></script>
+</head>
+<body>
+<header class="barra">
+  <span class="marca">Finanzas</span>
+  <span class="barra-der">
+    <span id="estado-red" class="chip" hidden>sin conexión</span>
+    <button id="tema" class="boton-icono" type="button" aria-label="Cambiar a modo oscuro">
+      <svg class="icono-luna" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icono-sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </span>
+</header>
+
+<main id="contenido">
+  <section id="v-entrar" class="vista" hidden>
+    <h1>Tus finanzas, sin anotar todo a mano</h1>
+    <p class="guia">Lee los correos de tu banco y te muestra cuánto tienes y en qué se fue.</p>
+    <a class="boton pri" href="/auth/google/iniciar">Continuar con Google</a>
+  </section>
+
+  <section id="v-inicio" class="vista" hidden>
+    <div id="conectar-gmail" class="tarjeta aviso" hidden>
+      <h2>Conecta tu Gmail</h2>
+      <p>Lee <b>solo</b> los correos de tus bancos. No guarda, no envía, no borra.</p>
+      <p class="chica">Si Google dice "no verificó esta app": toca <b>Avanzado → Ir a Finanzas</b>.</p>
+      <label class="casilla"><input type="checkbox" id="acepto"> <span>Leí y acepto el
+        <a href="/privacidad.html">aviso de privacidad</a></span></label>
+      <button class="boton pri" type="button" id="conectar" disabled>Conectar Gmail (solo lectura)</button>
+    </div>
+    <p id="leyendo" class="tarjeta" hidden>Leyendo tus correos… los movimientos aparecen en unos minutos.</p>
+    <p class="etiqueta" id="mes"></p>
+    <div id="animo" class="animo" data-estado="bien">
+      <svg class="icono-estado icono-bien" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>
+      <svg class="icono-estado icono-aviso" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <svg class="icono-estado icono-malo" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      <div class="animo-texto">
+        <b id="animo-titulo"></b>
+        <span id="animo-detalle"></span>
+      </div>
+    </div>
+    <div id="aviso-ahorro" class="tarjeta aviso aviso-ahorro" hidden>
+      <p>Separa <b id="aviso-monto"></b> para tu ahorro</p>
+      <button id="confirmar-ahorro" class="boton aviso-boton" type="button">Ya lo ahorré</button>
+    </div>
+    <div class="tablero">
+      <div class="tarjeta panel panel-centro">
+        <span class="etiqueta">Puedes gastar</span>
+        <svg class="anillo" viewBox="0 0 104 104" role="img" aria-labelledby="anillo-titulo">
+          <title id="anillo-titulo"></title>
+          <circle class="anillo-pista" cx="52" cy="52" r="44"/>
+          <circle id="anillo-valor" class="anillo-valor" cx="52" cy="52" r="44" transform="rotate(-90 52 52)"/>
+          <text id="anillo-monto" class="anillo-monto" x="52" y="50" text-anchor="middle"></text>
+          <text class="anillo-sub" x="52" y="68" text-anchor="middle">quedan</text>
+        </svg>
+        <span class="chica" id="gastar-detalle"></span>
+      </div>
+      <div class="tarjeta panel">
+        <span class="etiqueta">Ahorrar</span>
+        <span class="grande" id="ahorro-mes">—</span>
+        <span id="ahorro-chip" class="chip" hidden></span>
+        <span class="chica" id="ahorro-detalle"></span>
+      </div>
+      <div class="tarjeta panel">
+        <span class="etiqueta">Debes</span>
+        <span class="grande" id="debes">—</span>
+        <ul id="deudas" class="barritas"></ul>
+      </div>
+      <div class="tarjeta panel">
+        <span class="etiqueta">Ahorrado</span>
+        <span class="grande" id="ahorrado">—</span>
+        <svg id="curva" class="curva" viewBox="0 0 140 44" preserveAspectRatio="none" role="img" aria-labelledby="curva-titulo" hidden>
+          <title id="curva-titulo"></title>
+          <polygon id="curva-area" class="curva-area"/>
+          <polyline id="curva-linea" class="curva-linea"/>
+        </svg>
+      </div>
+    </div>
+    <div class="flujo"><span class="entra" id="flujo-entra"></span><span class="sale" id="flujo-sale"></span></div>
+    <a id="ir-cobrar" class="tarjeta fila enlace-fila" href="#cobrar" hidden><span>Me deben</span><span class="monto" id="me-deben"></span></a>
+    <a id="ir-bandeja" class="tarjeta fila enlace-fila aviso" href="#bandeja" hidden></a>
+    <button class="boton ancho" type="button" id="abrir-anotar">+ Anotar un gasto o ingreso</button>
+    <form id="form-anotar" class="formulario tarjeta" hidden>
+      <label for="a-tipo">¿Qué es?</label>
+      <select id="a-tipo"><option value="gasto">Gasto</option><option value="ingreso">Ingreso</option></select>
+      <label for="a-monto">Monto en pesos</label>
+      <input id="a-monto" inputmode="numeric" autocomplete="off" required pattern="[\d.]{1,15}">
+      <label for="a-desc">Descripción</label>
+      <input id="a-desc" autocomplete="off" required maxlength="80" placeholder="Ej.: efectivo, mesada">
+      <label for="a-fecha">Fecha</label>
+      <input id="a-fecha" type="date" required>
+      <label for="a-clase">Clase</label>
+      <select id="a-clase"></select>
+      <div id="a-persona-bloque" class="formulario" hidden>
+        <label for="a-persona">¿Quién?</label>
+        <input id="a-persona" autocomplete="off" maxlength="80">
+      </div>
+      <label for="a-nota">Nota</label>
+      <input id="a-nota" autocomplete="off" maxlength="500">
+      <button class="boton pri" type="submit">Anotar</button>
+      <p id="a-ok" class="guia" hidden></p>
+    </form>
+    <h2>En qué se va</h2>
+    <ul id="presupuesto" class="lista"></ul>
+    <p class="fila tarjeta"><span>Sobra del mes</span><span class="monto" id="balance">—</span></p>
+    <a id="ir-sin-clase" class="chip aviso-chip" href="#movimientos" hidden></a>
+    <h2>Cuentas</h2>
+    <ul id="cuentas" class="lista"></ul>
+    <p id="sin-cuentas" class="guia" hidden>Escribe tu saldo en <a href="#cuadre">Cuadre</a>.</p>
+  </section>
+
+  <section id="v-bandeja" class="vista" hidden>
+    <h1>Bandeja</h1>
+    <p class="guia">Confirma lo que el sistema no sabe. Cada cosa se pregunta una sola vez.</p>
+    <ul id="items" class="lista"></ul>
+    <p id="bandeja-vacia" class="guia" hidden>Nada pendiente.</p>
+  </section>
+
+  <section id="v-cuadre" class="vista" hidden>
+    <h1>Cuadre</h1>
+    <p class="guia">Escribe cuánto dice tu banco hoy. La app compara con lo que calculó.</p>
+    <form id="form-cuadre" class="formulario">
+      <label for="c-cuenta">Cuenta (últimos dígitos o número completo)</label>
+      <input id="c-cuenta" inputmode="numeric" autocomplete="off" required pattern="[\d*\- ]{4,40}">
+      <label for="c-monto">Saldo actual en pesos</label>
+      <input id="c-monto" inputmode="numeric" autocomplete="off" required pattern="-?\d{1,13}">
+      <button class="boton pri" type="submit">Comparar</button>
+    </form>
+    <p id="resultado-cuadre" class="tarjeta" hidden></p>
+  </section>
+
+  <section id="v-cuenta" class="vista" hidden>
+    <h1>Cuenta</h1>
+    <p id="yo-correo" class="guia"></p>
+    <h2>Cómo se divide cada ingreso</h2>
+    <form id="form-porcentajes" class="formulario">
+      <label for="p-nec">Necesidades %</label><input id="p-nec" inputmode="numeric" required pattern="\d{1,3}">
+      <label for="p-ent">Entretención %</label><input id="p-ent" inputmode="numeric" required pattern="\d{1,3}">
+      <label for="p-aho">Ahorro %</label><input id="p-aho" inputmode="numeric" required pattern="\d{1,3}">
+      <label for="p-cierre">Día de cierre de la tarjeta de crédito</label>
+      <input id="p-cierre" inputmode="numeric" required pattern="\d{1,2}">
+      <p class="guia">Las compras con crédito cuentan en el mes de su factura, y las cuotas desde la factura siguiente.</p>
+      <button class="boton" type="submit">Guardar</button>
+      <p id="porcentajes-ok" class="guia" hidden></p>
+    </form>
+    <h2>Factura de la tarjeta</h2>
+    <form id="form-pdf" class="formulario">
+      <label for="pdf-clave">Clave del PDF del estado de cuenta</label>
+      <input id="pdf-clave" type="password" inputmode="numeric" autocomplete="off" required maxlength="32">
+      <p class="guia">En Banco de Chile y Edwards son los 4 últimos números de tu RUT, sin el dígito verificador. No es la clave del banco.</p>
+      <button class="boton" type="submit">Guardar</button>
+      <p id="pdf-estado" class="guia" aria-live="polite"></p>
+    </form>
+    <h2>Tus cuentas</h2>
+    <p class="guia">Lo que se mueve entre estas cuentas no es gasto ni ingreso.</p>
+    <ul id="mis-cuentas" class="lista"></ul>
+    <form id="form-cuenta-propia" class="formulario">
+      <label for="cp-numero">Agregar una cuenta tuya (número completo)</label>
+      <input id="cp-numero" inputmode="numeric" autocomplete="off" required pattern="[\d\- ]{4,40}">
+      <label for="cp-etiqueta">Nombre (opcional, p. ej. CuentaRUT)</label>
+      <input id="cp-etiqueta" autocomplete="off" maxlength="40">
+      <button class="boton" type="submit">Agregar</button>
+      <p id="cp-ok" class="guia" hidden></p>
+    </form>
+    <section id="destinatarios-bloque" hidden>
+      <h2>A quién le transfieres</h2>
+      <p class="guia">Lo que respondiste en la bandeja. Si te equivocaste, cámbialo aquí.</p>
+      <ul id="destinatarios" class="lista"></ul>
+    </section>
+    <h2>Tus datos</h2>
+    <p><a class="boton" href="/api/yo/exportar">Exportar mis datos (CSV)</a></p>
+    <p><a href="/privacidad.html">Aviso de privacidad</a></p>
+    <div id="zona-borrar" class="tarjeta aviso">
+      <h2>Desconectar y borrar todo</h2>
+      <p>Revoca el acceso a tu Gmail y elimina todos tus movimientos, saldos y respuestas. No se puede deshacer.</p>
+      <label for="confirmar-borrar">Escribe BORRAR para confirmar</label>
+      <input id="confirmar-borrar" autocomplete="off">
+      <button class="boton" type="button" id="borrar">Borrar todo</button>
+    </div>
+    <section id="admin" hidden>
+      <h2>Administración</h2>
+      <p class="guia" id="admin-resumen"></p>
+      <ul id="admin-usuarios" class="lista"></ul>
+      <details class="plegable">
+        <summary>Formatos de correo</summary>
+        <p class="chica">Qué informa cada formato. Cambiarlo recalcula sus movimientos.</p>
+        <ul id="formatos" class="lista"></ul>
+      </details>
+      <form id="form-invitar" class="formulario">
+        <label for="invitar-correo">Invitar a un familiar (su correo de Google)</label>
+        <input id="invitar-correo" type="email" required autocomplete="off">
+        <button class="boton pri" type="submit">Invitar</button>
+        <p id="invitar-ok" class="guia" hidden></p>
+      </form>
+    </section>
+    <p><button class="boton" type="button" id="salir">Cerrar sesión</button></p>
+  </section>
+
+  <section id="v-cobrar" class="vista" hidden>
+    <span class="etiqueta">Te deben</span>
+    <p class="cifra-grande" id="cobrar-total"></p>
+    <section id="sugerencias-bloque" hidden>
+      <h2>¿Te pagaron?</h2>
+      <ul id="sugerencias" class="lista"></ul>
+    </section>
+    <ul id="personas" class="lista"></ul>
+    <p id="personas-vacio" class="guia" hidden>Nadie te debe nada.</p>
+    <button class="boton ancho" type="button" id="abrir-cargo">+ Alguien me debe</button>
+    <form id="form-cargo" class="formulario tarjeta" hidden>
+      <label for="g-persona">Persona</label>
+      <input id="g-persona" list="nombres" autocomplete="off" required maxlength="80">
+      <label for="g-tipo">Qué es</label>
+      <select id="g-tipo">
+        <option value="clase">Clase (horas × tarifa)</option>
+        <option value="trabajo">Otro trabajo</option>
+        <option value="prestamo">Préstamo</option>
+        <option value="otro">Otra cosa</option>
+      </select>
+      <div id="g-clase-bloque" class="formulario">
+        <label for="g-horas">Horas</label>
+        <input id="g-horas" inputmode="decimal" autocomplete="off" pattern="\d{1,2}([.,]\d{1,2})?" value="1">
+        <label for="g-tarifa">Tarifa por hora</label>
+        <input id="g-tarifa" inputmode="numeric" autocomplete="off" pattern="\d{1,9}" value="17000">
+      </div>
+      <label for="g-monto">Monto</label>
+      <input id="g-monto" inputmode="numeric" autocomplete="off" required pattern="[\d.]{1,15}">
+      <label for="g-concepto">Concepto</label>
+      <input id="g-concepto" autocomplete="off" required maxlength="80">
+      <label for="g-fecha">Fecha</label>
+      <input id="g-fecha" type="date" required>
+      <div id="g-prestamo-bloque" class="formulario" hidden>
+        <label for="g-cuotas">Cuotas</label>
+        <input id="g-cuotas" inputmode="numeric" autocomplete="off" pattern="\d{1,2}" value="1">
+        <label for="g-tasa">Interés mensual %</label>
+        <input id="g-tasa" inputmode="decimal" autocomplete="off" pattern="\d{1,2}([.,]\d{1,2})?" value="0">
+      </div>
+      <button class="boton pri" type="submit">Guardar</button>
+      <p id="g-ok" class="guia" hidden></p>
+    </form>
+    <h2>Se repite</h2>
+    <ul id="planes" class="lista"></ul>
+    <button class="boton ancho" type="button" id="abrir-plan">+ Algo que se repite</button>
+    <form id="form-plan" class="formulario tarjeta" hidden>
+      <label for="pl-tipo">Qué es</label>
+      <select id="pl-tipo">
+        <option value="cobro">Alguien me paga una cuota</option>
+        <option value="ingreso">Ingreso fijo (sueldo, trabajo)</option>
+        <option value="pago">Pago fijo (suscripción, cuenta)</option>
+      </select>
+      <label for="pl-persona">Persona (opcional)</label>
+      <input id="pl-persona" list="nombres" autocomplete="off" maxlength="80">
+      <label for="pl-concepto">Concepto</label>
+      <input id="pl-concepto" autocomplete="off" required maxlength="80">
+      <label for="pl-monto">Monto</label>
+      <input id="pl-monto" inputmode="numeric" autocomplete="off" required pattern="[\d.]{1,15}">
+      <label for="pl-frecuencia">Cada</label>
+      <select id="pl-frecuencia"><option value="mensual">Mes</option><option value="semanal">Semana</option></select>
+      <label for="pl-dia" id="pl-dia-etiqueta">Día del mes</label>
+      <input id="pl-dia" inputmode="numeric" autocomplete="off" required pattern="\d{1,2}">
+      <label for="pl-desde">Desde</label>
+      <input id="pl-desde" type="month" required>
+      <label for="pl-hasta">Hasta (opcional)</label>
+      <input id="pl-hasta" type="month">
+      <button class="boton pri" type="submit">Guardar</button>
+      <p id="pl-ok" class="guia" hidden></p>
+    </form>
+    <datalist id="nombres"></datalist>
+  </section>
+
+  <section id="v-movimientos" class="vista" hidden>
+    <h1>Movimientos</h1>
+    <div class="fila meses">
+      <button class="boton" type="button" id="mov-anterior" aria-label="Mes anterior">‹</button>
+      <b id="mov-mes"></b>
+      <button class="boton" type="button" id="mov-siguiente" aria-label="Mes siguiente">›</button>
+    </div>
+    <label class="casilla"><input type="checkbox" id="solo-sin-clase"> Solo sin clase</label>
+    <ul id="movs" class="lista"></ul>
+    <p id="movs-vacio" class="guia" hidden>Nada que mostrar este mes.</p>
+  </section>
+</main>
+
+<nav class="pestanas" id="pestanas" hidden>
+  <a href="#inicio"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 11l9-8 9 8'/><path d='M5 10v10h14V10'/></svg>Inicio</a><a href="#bandeja"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M22 12h-6l-2 3h-4l-2-3H2'/><path d='M5.5 5h13L22 12v7H2v-7z'/></svg>Bandeja</a><a href="#cuadre"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M12 3v18M5 7h14'/><path d='M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z'/></svg>Cuadre</a><a href="#cobrar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='9' cy='8' r='4'/><path d='M2 21a7 7 0 0 1 14 0'/><path d='M19 8v6M16 11h6'/></svg>Cobrar</a><a href="#movimientos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'/></svg>Movim.</a><a href="#cuenta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/></svg>Cuenta</a>
+</nav>
+</body>
+</html>
